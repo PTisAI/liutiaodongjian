@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>六条洞见</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #f8f4e9 0%, #efe7d5 100%);
+            color: #5a3921;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+         /* 儒家元素背景 */
+        .confucian-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, transparent 49%, rgba(180, 150, 100, 0.05) 49%, rgba(180, 150, 100, 0.05) 51%, transparent 51%),
+                linear-gradient(rgba(180, 150, 100, 0.05) 49%, transparent 49%, transparent 51%, rgba(180, 150, 100, 0.05) 51%);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+        
+        .bamboo-scroll {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: 
+                linear-gradient(90deg, transparent 49%, rgba(180, 150, 100, 0.1) 49%, rgba(180, 150, 100, 0.1) 51%, transparent 51%),
+                linear-gradient(rgba(180, 150, 100, 0.1) 49%, transparent 49%, transparent 51%, rgba(180, 150, 100, 0.1) 51%);
+            background-size: 10px 10px;
+            transform: rotate(15deg);
+            z-index: -1;
+            opacity: 0.8;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 253, 245, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 6px 25px rgba(90, 57, 33, 0.12);
+            border: 2px solid #d9c7a1;
+            padding: 22px 18px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(90, 57, 33, 0.15);
+        }
+        
+        .container::before {
+            content: "🌸";
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 180px;
+            color: rgba(211, 189, 156, 0.1);
+            z-index: 0;
+            font-weight: 700;
+        }
+        
+        .title {
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title h1 {
+            font-size: 28px;
+            color: #8d5a2d;
+            letter-spacing: 3px;
+            margin-bottom: 6px;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.08);
+            font-weight: 700;
+        }
+        
+        .title .subtitle {
+            font-size: 16px;
+            color: #9e8a6f;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .title .divider {
+            height: 2.5px;
+            background: linear-gradient(to right, transparent, #c9a87a, transparent);
+            margin: 10px auto;
+            width: 80%;
+            border-radius: 2px;
+        }
+        
+        .prayer-content {
+            font-size: 16px;
+            line-height: 1.85;
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+            max-height: 55vh;
+            overflow-y: auto;
+            padding: 10px 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .prayer-content p {
+            margin-bottom: 14px;
+            text-indent: 2em;
+            text-align: left;
+        }
+        
+        .prayer-content .verse {
+            font-weight: 700;
+            font-size: 17px;
+            color: #7a5229;
+            text-align: center;
+            margin: 16px 0;
+            text-indent: 0;
+            line-height: 1.95;
+            letter-spacing: 0.5px;
+            position: relative;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: rgba(233, 224, 201, 0.3);
+        }
+        
+        .counter-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            margin-top: 12px;
+        }
+        
+        .counter-display {
+            font-size: 24px;
+            margin-bottom: 18px;
+            background: linear-gradient(to bottom, #e6d7b7, #d9c9a8);
+            padding: 10px 30px;
+            border-radius: 32px;
+            border: 2px solid #c9a87a;
+            color: #5a3921;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06) inset, 0 3px 8px rgba(255,255,255,0.5);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .counter-display:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08) inset, 0 5px 12px rgba(255,255,255,0.6);
+        }
+        
+        .counter-display span {
+            font-weight: 700;
+            color: #8d5a2d;
+            margin: 0 5px;
+            font-size: 26px;
+            transition: all 0.3s ease;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 13px 22px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Noto Serif SC', serif;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 150px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-count {
+            background: linear-gradient(to bottom, #a77c47, #7d532a);
+            color: #fff8e6;
+            border: 2px solid #8d6538;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(to bottom, #f0e5d0, #d4c0a1);
+            color: #5a3921;
+            border: 2px solid #c9a87a;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+            transition: all 0.6s;
+            pointer-events: none;
+        }
+        
+        .btn:active::after {
+            transform: translateY(100%) rotate(30deg);
+        }
+        
+        .footer {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #9e8a6f;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(233, 224, 201, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .footer:hover {
+            background: rgba(233, 224, 201, 0.5);
+            transform: scale(1.02);
+        }
+        
+        
+        /* 滚动条样式 */
+        .prayer-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .prayer-content::-webkit-scrollbar-track {
+            background: rgba(233, 224, 201, 0.5);
+            border-radius: 3px;
+        }
+        
+        .prayer-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #c9a87a, #b08e5c);
+            border-radius: 3px;
+            border: 1px solid #a77c47;
+        }
+        
+        /* 响应式调整 */
+        @media (max-height: 700px) {
+            .prayer-content {
+                font-size: 16px;
+                max-height: 50vh;
+            }
+            
+            .prayer-content .verse {
+                font-size: 16px;
+                margin: 14px 0;
+            }
+            
+            .counter-display {
+                font-size: 22px;
+                padding: 9px 25px;
+                margin-bottom: 16px;
+            }
+            
+            .counter-display span {
+                font-size: 24px;
+            }
+            
+            .btn {
+                padding: 11px 18px;
+                font-size: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .title h1 {
+                font-size: 22px;
+            }
+            
+            .prayer-content {
+                font-size: 16px;
+		font-family: '微软雅黑', serif;
+                padding: 8px 4px;
+            }
+            
+            .prayer-content .verse {
+                font-size: 16px;
+            }
+            
+            .counter-display {
+                font-size: 22px;
+            }
+            
+            .counter-display span {
+                font-size: 24px;
+            }
+            
+            .buttons {
+                gap: 12px;
+            }
+            
+            .btn {
+                padding: 11px 14px;
+                font-size: 15px;
+                max-width: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="buddha-pattern"></div>
+    <div class="lotus"></div>
+    
+    <div class="container">
+        <div class="title">
+            <h1>六条洞见</h1>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="prayer-content">
+         
+
+ 
+<p>
+🌸我是因，世界是果，我是一切的根源，我是创造现实的机器，外在世界是我内在世界的呈现。
+</p >
+<p>
+🌸结果是一面镜子，结果有问题了，照到的是我思想有问题了，因此让结果完美起来的根本解就是让我的思想完美起来。
+</p >
+<p>
+🌸我是完美的，不完美的思想来自过去的记忆，因此，让思想完美起来的方式不是经由补充新的思想，而是经由清理过去的记忆来达成。当清理到零的状态时，就是最完美的时候。
+</p >
+<p>
+🌸外在世界经我而生，所以我对外在世界现在的样子负有百分之百的责任。
+</p >
+<p>
+🌸不完美的思想会创造不完美的现实，而我对于改正和清理这样的思想负有百分之百的责任。
+</p >
+<p>
+🌸负责任的行动是从回到中心，与中心链接开始。	
+</p >
+  
+ 	</div>
+        
+        <div class="counter-section">
+            <div class="counter-display">已念诵: <span id="count">0</span> 遍</div>
+            <div class="buttons">
+                <button class="btn btn-count" id="countBtn">念诵一遍</button>
+                <button class="btn btn-reset" id="resetBtn">重置计数</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+	明心见性 · 本自具足
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const countDisplay = document.getElementById('count');
+            const countBtn = document.getElementById('countBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            // 从本地存储获取计数或初始化为0
+            let count = parseInt(localStorage.getItem('prayerCount-ltdj')) || 0;
+            countDisplay.textContent = count;
+            
+            // 增加计数
+            countBtn.addEventListener('click', function() {
+                count++;
+                countDisplay.textContent = count;
+                localStorage.setItem('prayerCount-ltdj', count);
+                
+                // 添加视觉反馈
+                const counterSpan = countDisplay.querySelector('span');
+                counterSpan.style.transform = 'scale(1.15)';
+                counterSpan.style.color = '#a77c47';
+                setTimeout(() => {
+                    counterSpan.style.transform = 'scale(1)';
+                    counterSpan.style.color = '#8d5a2d';
+                }, 300);
+            });
+            
+            // 重置计数
+            resetBtn.addEventListener('click', function() {
+                if (confirm('确定要重置念诵计数吗？')) {
+                    count = 0;
+                    countDisplay.textContent = count;
+                    localStorage.setItem('prayerCount-ltdj', count);
+                    
+                    // 添加视觉反馈
+                    const counterSpan = countDisplay.querySelector('span');
+                    counterSpan.style.transform = 'scale(0.85)';
+                    counterSpan.style.color = '#b08e5c';
+                    setTimeout(() => {
+                        counterSpan.style.transform = 'scale(1)';
+                        counterSpan.style.color = '#8d5a2d';
+                    }, 500);
+                }
+            });
+            
+            // 添加触觉反馈（在支持振动的设备上）
+            countBtn.addEventListener('touchstart', function() {
+                if (navigator.vibrate) {
+                    navigator.vibrate(10);
+                }
+            });
+            
+            // 添加键盘支持
+            document.addEventListener('keydown', function(e) {
+                if (e.key === ' ' || e.key === 'Enter') {
+                    countBtn.click();
+                } else if (e.key === 'r' || e.key === 'R') {
+                    resetBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
